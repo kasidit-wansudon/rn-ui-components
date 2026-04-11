@@ -1,0 +1,21 @@
+{
+  "name": "rn-ui-components",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "storybook": "storybook start",
+    "test": "jest",
+    "lint": "eslint . --ext .ts,.tsx",
+    "build": "tsc"
+  },
+  "dependencies": {
+    "react": "18.2.0",
+    "react-native": "0.74.0",
+    "nativewind": "^4.0.0",
+    "react-native-reanimated": "^3.6.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.0",
+    "@types/react": "^18.2.0"
+  }
+}
