@@ -1,0 +1,10 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "types": ["jest", "node"],
+    "jsxImportSource": "nativewind",
+    "strict": true,
+    "noUncheckedIndexedAccess": true
+  },
+  "include": ["src", "example/*.ts", "example/*.tsx", "test", "nativewind-env.d.ts"]
+}
