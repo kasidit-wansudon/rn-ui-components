@@ -123,8 +123,8 @@ component, the order in the generated CSS decides, not yours.
 
 ## Limits
 
-- Looked at in Chrome through React Native Web; tested with Jest as an iOS app. Not yet tried on an iPhone
-  or an Android phone.
+- Looked at in Chrome through React Native Web; tested with Jest as an iOS app. The example bundles for iOS
+  and Android, but nobody has opened it on a phone yet.
 - NativeWind 4 with Tailwind 3. NativeWind 5 with Tailwind 4 works differently and is not supported.
 - The table renders its rows directly. That is right for pages of 10 to 50 rows, not for 1000 at once.
 - No dark mode switch of its own: it follows the system.
