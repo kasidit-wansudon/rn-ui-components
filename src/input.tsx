@@ -55,7 +55,7 @@ export function Input({
     field.current?.focus();
   }
 
-  const note = error ?? hint;
+  const note = error || hint; // forms often say "no error" with an empty text
   const editable = rest.editable !== false;
 
   return (

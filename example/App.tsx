@@ -8,11 +8,11 @@ const toasts = createToasts();
 
 const columns: Column<Plant>[] = [
   { key: 'name', title: 'Plant', width: 128, sortable: true },
-  { key: 'family', title: 'Family', width: 130, sortable: true },
+  { key: 'family', title: 'Family', width: 132, sortable: true },
   {
     key: 'height',
     title: 'Height',
-    width: 98,
+    width: 96,
     numeric: true,
     sortable: true,
     value: (plant) => plant.height && `${plant.height} cm`,

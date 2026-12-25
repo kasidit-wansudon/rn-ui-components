@@ -88,6 +88,10 @@ test('an error replaces the hint and is an alert', async () => {
   expect(screen.getByRole('alert')).toHaveTextContent('Required');
   expect(screen.queryByText('As in the passport')).toBeNull();
   expect(screen.getByLabelText('Name')).toHaveProp('accessibilityHint', 'Required');
+  // Form libraries say "no error" with an empty text.
+  await rerender(<Input label="Name" hint="As in the passport" error="" />);
+  expect(screen.getByText('As in the passport')).toBeOnTheScreen();
+  expect(screen.queryByRole('alert')).toBeNull();
 });
 
 test('counts the characters of a long text', async () => {

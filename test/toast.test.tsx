@@ -63,6 +63,19 @@ describe('queue', () => {
     expect(titles(toasts)).toEqual([]);
   });
 
+  test('a toast that follows a promise stays as long as the work takes', async () => {
+    const toasts = createToasts();
+    let finish = () => {};
+    const work = new Promise<void>((resolve) => (finish = resolve));
+    const done = toasts.follow(work, { loading: 'Exporting', success: 'Exported', error: 'Failed' });
+    wait(3_600_000);
+    expect(titles(toasts)).toEqual(['Exporting']);
+    finish();
+    await done;
+    wait(4000);
+    expect(titles(toasts)).toEqual([]);
+  });
+
   test('follows a promise and hands its error on', async () => {
     const toasts = createToasts();
     const texts = { loading: 'Saving', success: (n: number) => `Saved ${n}`, error: 'Failed' };
@@ -109,6 +122,33 @@ describe('on screen', () => {
     await show(toasts, { title: 'Copied' });
     await act(async () => wait(60_000));
     expect(titles(toasts)).toEqual(['Deleted']);
+  });
+
+  test('time stands still while a finger is on a toast, also if the system takes the touch away', async () => {
+    const toasts = createToasts();
+    await render(<ToastHost toasts={toasts} />);
+    await show(toasts, { title: 'Read me' });
+    const touch = (event: string) => fireEvent(screen.getByText('Read me'), event, {});
+    for (const end of ['touchEnd', 'touchCancel']) {
+      await touch('touchStart');
+      await act(async () => wait(60_000));
+      expect(screen.getByText('Read me')).toBeOnTheScreen();
+      await touch(end);
+      await act(async () => wait(1000));
+    }
+    await act(async () => wait(2000));
+    expect(screen.queryByText('Read me')).toBeNull();
+  });
+
+  test('a toast that is closed under the finger does not stop the others for ever', async () => {
+    const toasts = createToasts();
+    await render(<ToastHost toasts={toasts} />);
+    await show(toasts, { id: 'a', title: 'First' });
+    await show(toasts, { title: 'Second' });
+    await fireEvent(screen.getByText('First'), 'touchStart', {});
+    await act(async () => toasts.dismiss('a'));
+    await act(async () => wait(4000));
+    expect(titles(toasts)).toEqual([]);
   });
 
   test('time stands still in the background', async () => {

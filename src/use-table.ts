@@ -59,7 +59,9 @@ export function useTable<Row>(options: Options<Row>) {
   useEffect(() => {
     if (!remote) return;
     const controller = new AbortController();
-    latestLoad.current!({ page, pageSize, sort }, controller.signal).then(
+    // Async, so that a `load` which throws at once ends in the error state as well.
+    const start = async () => latestLoad.current!({ page, pageSize, sort }, controller.signal);
+    start().then(
       (result) => {
         // The answer to an older question can be the last one to arrive.
         if (controller.signal.aborted) return;
@@ -73,10 +75,10 @@ export function useTable<Row>(options: Options<Row>) {
     return () => controller.abort();
   }, [remote, request]);
 
-  const error = remote && failed?.request === request ? failed.error : undefined;
+  const failure = remote && failed?.request === request ? failed : null;
   const status = !remote
     ? 'ready'
-    : error !== undefined
+    : failure
       ? 'error'
       : answer?.request === request
         ? 'ready'
@@ -85,7 +87,7 @@ export function useTable<Row>(options: Options<Row>) {
   return {
     rows: sorted ? sorted.slice(page * pageSize, (page + 1) * pageSize) : (answer?.page.rows ?? []),
     status: status as 'ready' | 'loading' | 'error',
-    error,
+    error: failure?.error,
     total,
     page,
     pageCount,

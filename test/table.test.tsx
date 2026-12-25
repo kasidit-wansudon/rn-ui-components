@@ -156,6 +156,14 @@ describe('pages from a server', () => {
     expect(names()).toEqual(['Row 3', 'Row 4']);
   });
 
+  test.each([
+    ['throws before there is a promise', () => { throw new Error('no token'); }],
+    ['is rejected without a reason', () => Promise.reject()],
+  ])('shows the error of a load that %s', async (_name, load) => {
+    await render(<DataTable columns={columns} keyOf={(r) => r.id} load={load} />);
+    expect(screen.getByRole('alert')).toBeOnTheScreen();
+  });
+
   test('cancels its request when it leaves the screen', async () => {
     const { calls, table } = server();
     const { unmount } = await render(table());
