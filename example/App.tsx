@@ -7,12 +7,12 @@ import { loadPlants, savePlant, type Plant } from './plants';
 const toasts = createToasts();
 
 const columns: Column<Plant>[] = [
-  { key: 'name', title: 'Plant', width: 140, sortable: true },
-  { key: 'family', title: 'Family', width: 120, sortable: true },
+  { key: 'name', title: 'Plant', width: 128, sortable: true },
+  { key: 'family', title: 'Family', width: 130, sortable: true },
   {
     key: 'height',
     title: 'Height',
-    width: 90,
+    width: 98,
     numeric: true,
     sortable: true,
     value: (plant) => plant.height && `${plant.height} cm`,

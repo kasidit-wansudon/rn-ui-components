@@ -148,6 +148,7 @@ describe('pages from a server', () => {
     await calls[1]!.fail();
     expect(screen.getByRole('alert')).toHaveTextContent('Could not load this page');
     expect(names()).toEqual([]);
+    expect(screen.queryByText(/of 4/)).toBeNull();
     await press('Try again');
     expect(calls[2]!.query.page).toBe(1);
     await calls[2]!.answer(page(4, '3', '4'));

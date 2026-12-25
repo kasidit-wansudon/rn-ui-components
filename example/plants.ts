@@ -13,7 +13,7 @@ const plants: Plant[] = [
   ['Snake plant', 'Asparagaceae', 90],
   ['Dragon tree', 'Asparagaceae', 160],
   ['Spider plant', 'Asparagaceae', 40],
-  ['Boston fern', 'Nephrolepidaceae', 60],
+  ['ZZ plant', 'Araceae', 80],
   ['Aloe vera', 'Asphodelaceae', 60],
   ['Jade plant', 'Crassulaceae', 100],
   ['Christmas cactus', 'Cactaceae', 30],

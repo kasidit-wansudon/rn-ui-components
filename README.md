@@ -35,9 +35,11 @@ The package is not on npm. Metro compiles its TypeScript source together with yo
 needs anyway. You need an app with NativeWind 4 [set up](https://www.nativewind.dev/docs/getting-started/installation).
 
 ```bash
-npm install github:kasidit-wansudon/rn-ui-components
 npx expo install react-native-reanimated react-native-worklets react-native-safe-area-context
+npm install github:kasidit-wansudon/rn-ui-components
 ```
+
+In this order: Expo picks the versions that fit your React Native, npm alone would take the newest.
 
 ```js
 // tailwind.config.js

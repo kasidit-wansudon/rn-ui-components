@@ -61,15 +61,20 @@ export function DataTable<Row>({
   return (
     <View className={cx('overflow-hidden rounded-xl border border-ui-line bg-ui-surface', className)}>
       <ScrollView horizontal contentContainerStyle={{ flexGrow: 1 }}>
-        <View className="flex-1">
+        {/* An explicit width: otherwise the longest text decides, and the table scrolls without need. */}
+        <View style={{ width: columns.reduce((sum, column) => sum + widthOf(column).minWidth, 0), flexGrow: 1 }}>
           <View className="flex-row border-b border-ui-line bg-ui-sunken">
             {columns.map((column) => {
               const order = sort?.key !== column.key ? 'none' : sort.descending ? 'descending' : 'ascending';
               const title = (
-                <Text numberOfLines={1} className="text-sm font-semibold text-ui-ink">
-                  {column.title}
-                  {order === 'none' ? '' : order === 'ascending' ? ' ↑' : ' ↓'}
-                </Text>
+                <View className="max-w-full flex-row gap-1">
+                  <Text numberOfLines={1} className="shrink text-sm font-semibold text-ui-ink">
+                    {column.title}
+                  </Text>
+                  {order !== 'none' && (
+                    <Text className="text-sm font-semibold text-ui-accent">{order === 'ascending' ? '↑' : '↓'}</Text>
+                  )}
+                </View>
               );
               return column.sortable ? (
                 <Pressable
@@ -77,7 +82,7 @@ export function DataTable<Row>({
                   accessibilityRole="button"
                   accessibilityLabel={labels.sorted(column.title, order)}
                   onPress={() => table.toggleSort(column.key)}
-                  className={cx('min-h-11 justify-center px-4 active:opacity-70', column.numeric && 'items-end')}
+                  className={cx('min-h-11 justify-center px-3 active:opacity-70', column.numeric && 'items-end')}
                   style={widthOf(column)}
                 >
                   {title}
@@ -85,7 +90,7 @@ export function DataTable<Row>({
               ) : (
                 <View
                   key={column.key}
-                  className={cx('min-h-11 justify-center px-4', column.numeric && 'items-end')}
+                  className={cx('min-h-11 justify-center px-3', column.numeric && 'items-end')}
                   style={widthOf(column)}
                 >
                   {title}
@@ -98,7 +103,7 @@ export function DataTable<Row>({
             ? Array.from({ length: pageSize }, (_unused, index) => (
                 <View key={index} testID="placeholder" className="min-h-12 flex-row border-b border-ui-line">
                   {columns.map((column) => (
-                    <View key={column.key} className="justify-center px-4" style={widthOf(column)}>
+                    <View key={column.key} className="justify-center px-3" style={widthOf(column)}>
                       <View className="h-3 w-2/3 rounded bg-ui-sunken" />
                     </View>
                   ))}
@@ -122,7 +127,7 @@ export function DataTable<Row>({
                   {columns.map((column) => (
                     <View
                       key={column.key}
-                      className={cx('justify-center px-4 py-2', column.numeric && 'items-end')}
+                      className={cx('justify-center px-3 py-2', column.numeric && 'items-end')}
                       style={widthOf(column)}
                     >
                       {column.render ? (
@@ -151,9 +156,9 @@ export function DataTable<Row>({
         <Text className="px-4 py-8 text-center text-base text-ui-soft">{labels.empty}</Text>
       )}
 
-      <View className="flex-row items-center justify-between gap-2 px-2 py-1.5">
+      <View className="flex-row items-center justify-between gap-2 px-1 py-1.5">
         <Text accessibilityLiveRegion="polite" className="px-2 text-sm tabular-nums text-ui-soft">
-          {total === 0 ? '' : labels.range(from + 1, Math.min(from + pageSize, total), total)}
+          {total === 0 || status === 'error' ? '' : labels.range(from + 1, Math.min(from + pageSize, total), total)}
         </Text>
         <View className="flex-row">
           <Button
