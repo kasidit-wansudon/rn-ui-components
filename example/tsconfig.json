@@ -1,0 +1,9 @@
+{
+  "extends": "../tsconfig.json",
+  "include": [
+    "*.tsx",
+    "*.ts",
+    "../nativewind-env.d.ts",
+    "nativewind-env.d.ts"
+  ]
+}
