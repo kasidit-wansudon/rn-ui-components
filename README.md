@@ -70,7 +70,7 @@ function Orders() {
   return (
     <>
       <Input label="Search" type="search" onSearch={setSearch} />
-      <DataTable
+      <DataTable<Order>
         columns={[
           { key: 'number', title: 'Order', sortable: true },
           { key: 'total', title: 'Total', numeric: true, sortable: true },
